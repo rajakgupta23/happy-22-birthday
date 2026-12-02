@@ -1,0 +1,2176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>22 Chapters of You — Happy 22nd Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #090d16;
+      --bg-surface: rgba(20, 27, 45, 0.72);
+      --bg-card: rgba(26, 35, 58, 0.65);
+      --border-glass: rgba(255, 255, 255, 0.12);
+      --border-glow: rgba(255, 183, 107, 0.45);
+      --accent-gold: #ffb86c;
+      --accent-coral: #ff6b8b;
+      --accent-violet: #a78bfa;
+      --accent-cyan: #5eead4;
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.65;
+      background-image:
+        radial-gradient(circle at 15% 15%, rgba(255, 107, 139, 0.16), transparent 40%),
+        radial-gradient(circle at 85% 25%, rgba(167, 139, 250, 0.16), transparent 42%),
+        radial-gradient(circle at 50% 80%, rgba(255, 184, 108, 0.12), transparent 50%);
+      background-attachment: fixed;
+    }
+
+    /* Ambient floating particles */
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 5rem;
+    }
+
+    /* Editorial Header & Opening Note */
+    .hero {
+      text-align: center;
+      padding: 2.5rem 1.5rem 3rem;
+      margin-bottom: 2.5rem;
+      background: var(--bg-surface);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 15%;
+      right: 15%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold), var(--accent-coral), transparent);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-gold);
+      background: rgba(255, 184, 108, 0.12);
+      border: 1px solid rgba(255, 184, 108, 0.3);
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.4rem, 6vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #ffffff 15%, #ffd6a5 55%, #ff8fab 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1.5rem;
+      letter-spacing: -0.01em;
+    }
+
+    .opening-letter {
+      max-width: 720px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.25rem, 2.7vw, 1.55rem);
+      font-style: italic;
+      color: #f1f5f9;
+      line-height: 1.7;
+      padding: 1.25rem 1.5rem;
+      border-left: 2px solid var(--accent-coral);
+      border-right: 2px solid var(--accent-gold);
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 16px;
+    }
+
+    /* Status & Controls Bar */
+    .status-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding: 1rem 1.35rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      backdrop-filter: blur(12px);
+    }
+
+    .status-info {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .pulse-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-cyan);
+      box-shadow: 0 0 12px var(--accent-cyan);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.6; }
+    }
+
+    .unlock-override-btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-glass);
+      padding: 0.45rem 0.9rem;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .unlock-override-btn:hover {
+      background: rgba(255, 184, 108, 0.16);
+      border-color: var(--accent-gold);
+      color: #fff;
+    }
+
+    /* Section Headings */
+    .section-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 3rem 0 1.5rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-dim);
+    }
+
+    /* 22 Surprises Grid */
+    .surprises-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.15rem;
+    }
+
+    .surprise-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-glass);
+      border-radius: 20px;
+      padding: 1.35rem 1.2rem;
+      cursor: pointer;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 158px;
+      backdrop-filter: blur(12px);
+    }
+
+    .surprise-card.unlocked:hover {
+      transform: translateY(-5px);
+      border-color: var(--border-glow);
+      box-shadow: 0 14px 32px rgba(255, 107, 139, 0.18);
+    }
+
+    .surprise-card.unlocked::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 184, 108, 0.14), transparent 60%);
+      pointer-events: none;
+    }
+
+    .surprise-card.locked {
+      opacity: 0.62;
+      cursor: not-allowed;
+      background: rgba(15, 20, 34, 0.65);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.85rem;
+    }
+
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-gold);
+      background: rgba(255, 184, 108, 0.12);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    .card-icon {
+      font-size: 1.35rem;
+    }
+
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 0.35rem;
+    }
+
+    .card-meta {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .surprise-card.opened {
+      border-color: rgba(94, 234, 212, 0.35);
+    }
+
+    /* Living Cloud Memories Section */
+    .memories-section {
+      margin-top: 4rem;
+      padding: 2rem 1.5rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-glass);
+      border-radius: 26px;
+      backdrop-filter: blur(16px);
+    }
+
+    .add-memory-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: linear-gradient(135deg, var(--accent-coral), var(--accent-gold));
+      color: #090d16;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.75rem 1.35rem;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 107, 139, 0.3);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .add-memory-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 30px rgba(255, 107, 139, 0.45);
+    }
+
+    .memories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+
+    .memory-item {
+      background: rgba(13, 18, 30, 0.85);
+      border: 1px solid var(--border-glass);
+      border-radius: 18px;
+      overflow: hidden;
+      transition: transform 0.25s ease;
+    }
+
+    .memory-item:hover {
+      transform: translateY(-4px);
+    }
+
+    .memory-item img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .memory-caption-box {
+      padding: 1rem;
+    }
+
+    .memory-caption {
+      font-size: 0.92rem;
+      color: #f1f5f9;
+      margin-bottom: 0.4rem;
+    }
+
+    .memory-date {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--text-dim);
+    }
+
+    .empty-memories {
+      text-align: center;
+      padding: 2.5rem 1rem;
+      color: var(--text-dim);
+      font-size: 0.95rem;
+      border: 1px dashed rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      margin-top: 1.25rem;
+    }
+
+    /* Closing Finale Note */
+    .closing-section {
+      margin-top: 4rem;
+      text-align: center;
+      padding: 3rem 1.75rem;
+      background: linear-gradient(160deg, rgba(30, 27, 56, 0.85), rgba(17, 24, 39, 0.92));
+      border: 1px solid rgba(255, 184, 108, 0.32);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      position: relative;
+    }
+
+    .closing-heart {
+      font-size: 2.2rem;
+      margin-bottom: 1rem;
+      display: inline-block;
+      animation: heartbeat 1.8s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      25% { transform: scale(1.18); }
+      45% { transform: scale(0.98); }
+      65% { transform: scale(1.12); }
+    }
+
+    .closing-text {
+      max-width: 700px;
+      margin: 0 auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.35rem, 3vw, 1.75rem);
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.65;
+    }
+
+    .closing-footer {
+      margin-top: 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* Fullscreen Interactive Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 8, 16, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.active {
+      display: flex;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-stage {
+      position: relative;
+      width: 100%;
+      max-width: 740px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: linear-gradient(165deg, #131b2e, #0c111d);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 26px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 107, 139, 0.35);
+    }
+
+    .modal-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      color: var(--accent-gold);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 0.5rem;
+    }
+
+    .modal-heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      margin-bottom: 1.25rem;
+      color: #fff;
+    }
+
+    .stage-media {
+      width: 100%;
+      max-height: 56vh;
+      object-fit: contain;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      background: #05070c;
+      margin: 0 auto 1.25rem;
+      display: block;
+    }
+
+    .stage-caption {
+      font-size: 1.08rem;
+      color: #f8fafc;
+      max-width: 580px;
+      margin: 0.75rem auto 0;
+      line-height: 1.7;
+      white-space: pre-line;
+    }
+
+    .audio-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      background: rgba(255, 184, 108, 0.12);
+      border: 1px solid rgba(255, 184, 108, 0.35);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: var(--accent-gold);
+    }
+
+    .audio-pill button {
+      background: var(--accent-gold);
+      color: #090d16;
+      border: none;
+      border-radius: 999px;
+      padding: 0.25rem 0.75rem;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    /* Special Interactive Elements inside Modal */
+    .fx-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1100;
+      overflow: hidden;
+    }
+
+    .floating-kiss {
+      position: absolute;
+      font-size: 2.3rem;
+      animation: kissFloat 3.4s ease-out forwards;
+      filter: drop-shadow(0 6px 14px rgba(255, 107, 139, 0.5));
+    }
+
+    @keyframes kissFloat {
+      0% { transform: translateY(40px) scale(0.4) rotate(-15deg); opacity: 0; }
+      20% { opacity: 1; transform: translateY(0) scale(1.15) rotate(8deg); }
+      100% { transform: translateY(-75vh) scale(1.35) rotate(-10deg); opacity: 0; }
+    }
+
+    /* Gift Box (#6) */
+    .gift-box-wrap {
+      padding: 2rem 1rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .gift-emoji {
+      font-size: 5.5rem;
+      display: inline-block;
+      transition: transform 0.12s ease;
+      filter: drop-shadow(0 12px 28px rgba(255, 184, 108, 0.45));
+    }
+
+    .gift-shake {
+      animation: shakeBox 0.32s ease;
+    }
+
+    @keyframes shakeBox {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-12deg) scale(1.12); }
+      50% { transform: rotate(12deg) scale(1.16); }
+      75% { transform: rotate(-8deg) scale(1.08); }
+    }
+
+    .tap-progress {
+      width: 220px;
+      height: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border-radius: 999px;
+      margin: 1.25rem auto 0.5rem;
+      overflow: hidden;
+    }
+
+    .tap-progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent-coral), var(--accent-gold));
+      transition: width 0.2s ease;
+    }
+
+    /* Folded Paper Heart (#9) */
+    .origami-stage {
+      perspective: 1000px;
+      padding: 1.5rem 0;
+    }
+
+    .paper-heart-card {
+      width: 260px;
+      height: 240px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #ff5e7e, #ff9a8b);
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 20px 45px rgba(255, 94, 126, 0.4);
+      transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      padding: 1.5rem;
+    }
+
+    .paper-heart-card.unfolded {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      min-height: 240px;
+      background: linear-gradient(145deg, #fff5f7, #ffe3e8);
+      color: #1e1b2e;
+      transform: rotateY(360deg);
+    }
+
+    /* Balloon Pop Arena (#10) */
+    .balloon-arena {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: radial-gradient(circle at bottom, rgba(167, 139, 250, 0.18), rgba(9, 13, 22, 0.9));
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -80px;
+      width: 56px;
+      height: 68px;
+      border-radius: 50% 50% 50% 50% / 45% 45% 55% 55%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      box-shadow: inset -6px -8px 14px rgba(0, 0, 0, 0.22), 0 8px 20px rgba(0, 0, 0, 0.3);
+      animation: floatUp linear forwards;
+      user-select: none;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -14px;
+      width: 2px;
+      height: 16px;
+      background: rgba(255, 255, 255, 0.45);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(-4deg); }
+      50% { transform: translateY(-240px) rotate(5deg); }
+      100% { transform: translateY(-500px) rotate(-4deg); }
+    }
+
+    .dropped-love-note {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.95);
+      color: #be123c;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 10px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+      animation: noteFall 2.4s ease-in forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes noteFall {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateY(180px) scale(1); opacity: 0; }
+    }
+
+    /* Fortune Cookie (#12) */
+    .cookie-stage {
+      padding: 1.75rem 1rem;
+    }
+
+    .cookie-btn {
+      font-size: 5rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.25s ease;
+      filter: drop-shadow(0 12px 24px rgba(255, 184, 108, 0.35));
+    }
+
+    .cookie-btn:hover {
+      transform: scale(1.1) rotate(6deg);
+    }
+
+    .fortune-slip {
+      margin-top: 1.25rem;
+      background: #fffbeb;
+      color: #1e293b;
+      padding: 1.35rem 1.5rem;
+      border-radius: 10px;
+      border-left: 6px solid #e11d48;
+      border-right: 6px solid #e11d48;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
+      animation: unfoldPaper 0.5s ease;
+    }
+
+    @keyframes unfoldPaper {
+      from { transform: scaleX(0.2); opacity: 0; }
+      to { transform: scaleX(1); opacity: 1; }
+    }
+
+    /* Night Sky Stars (#15) */
+    .sky-arena {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: radial-gradient(ellipse at top, #1b2748, #060913 85%);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      overflow: hidden;
+      margin-top: 0.75rem;
+    }
+
+    .sky-star {
+      position: absolute;
+      width: 26px;
+      height: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      animation: twinkle 2.2s infinite alternate;
+      user-select: none;
+    }
+
+    .sky-star:hover {
+      transform: scale(1.4);
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.65; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1.12); }
+    }
+
+    .shooting-star-trail {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #fde68a;
+      text-shadow: 0 0 12px rgba(253, 230, 138, 0.9);
+      pointer-events: none;
+      animation: shootAcross 1.9s ease-out forwards;
+      white-space: nowrap;
+    }
+
+    @keyframes shootAcross {
+      0% { transform: translate(0, 0) scale(0.8); opacity: 1; }
+      100% { transform: translate(110px, 130px) scale(1.15); opacity: 0; }
+    }
+
+    .secret-star-reveal {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 9, 19, 0.88);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      animation: fadeIn 0.5s ease;
+    }
+
+    /* Endless Scrolling List (#18) */
+    .endless-reasons-box {
+      position: relative;
+      height: 360px;
+      overflow: hidden;
+      border-radius: 20px;
+      background: rgba(9, 13, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 1.5rem;
+    }
+
+    .reasons-intro-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin-bottom: 1rem;
+      transition: opacity 1.2s ease, transform 1.2s ease;
+    }
+
+    .reasons-intro-title.fade-away {
+      opacity: 0;
+      transform: translateY(-25px);
+      height: 0;
+      margin: 0;
+      overflow: hidden;
+    }
+
+    .reasons-stream {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      align-items: center;
+    }
+
+    .reason-pill {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: #fff;
+      background: linear-gradient(90deg, rgba(255, 107, 139, 0.16), rgba(255, 184, 108, 0.16));
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      padding: 0.45rem 1.35rem;
+      border-radius: 999px;
+      animation: slideInReason 0.55s ease;
+    }
+
+    @keyframes slideInReason {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Dance Stage (#19) */
+    .dance-frame {
+      position: relative;
+      padding: 0.65rem;
+      border-radius: 22px;
+      background: linear-gradient(120deg, #ff6b8b, #ffb86c, #a78bfa, #5eead4);
+      background-size: 300% 300%;
+      animation: gradientShift 4s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .dance-badges {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.85rem;
+    }
+
+    .dance-badge {
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--accent-gold);
+    }
+
+    /* Universe Zoom Out (#21) */
+    .universe-stage {
+      position: relative;
+      width: 100%;
+      height: 360px;
+      border-radius: 20px;
+      background: radial-gradient(circle at center, #1e1b4b 0%, #05070e 75%);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .cosmic-cluster {
+      position: relative;
+      width: 260px;
+      height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 4.5s cubic-bezier(0.25, 0.1, 0.25, 1), opacity 3.8s ease;
+    }
+
+    .cosmic-cluster.zoomed-out {
+      transform: scale(0.015);
+      opacity: 0.15;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      border-radius: 50%;
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      animation: spinOrbit 12s linear infinite;
+    }
+
+    @keyframes spinOrbit {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .love-singularity {
+      position: absolute;
+      text-align: center;
+      opacity: 0;
+      transform: scale(0.4);
+      transition: opacity 1.4s ease, transform 1.4s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .love-singularity.visible {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .primary-action-btn {
+      background: linear-gradient(135deg, var(--accent-coral), var(--accent-gold));
+      color: #090d16;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.8rem 2rem;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      margin-top: 1.25rem;
+      box-shadow: 0 10px 28px rgba(255, 107, 139, 0.35);
+      transition: transform 0.2s ease;
+    }
+
+    .primary-action-btn:hover {
+      transform: scale(1.05);
+    }
+
+    /* Upload / PIN Modal Form */
+    .form-group {
+      text-align: left;
+      margin-bottom: 1rem;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: var(--accent-gold);
+    }
+
+    @media (max-width: 600px) {
+      .surprises-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.85rem;
+      }
+      .surprise-card {
+        padding: 1rem 0.9rem;
+        min-height: 142px;
+      }
+      .card-title {
+        font-size: 1.18rem;
+      }
+      .modal-stage {
+        padding: 1.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div id="fx-overlay" class="fx-overlay"></div>
+
+  <div class="container">
+    <!-- OPENING SECTION -->
+    <header class="hero">
+      <div class="badge">02 DECEMBER • CHAPTER 22</div>
+      <h1>Happy 22nd Birthday, Meri Jaan</h1>
+      <div class="opening-letter">
+        “The moment where I'll miss you the most is here, your birthday when I would want myself to be on your side. It's not that I don't wish the same, every different second. How do we even tell it to someone who has just taken up all of it and I don't know how do I thank you. Anyways I have tried a little...”
+      </div>
+    </header>
+
+    <!-- LIVE UNLOCK STATUS BAR -->
+    <div class="status-bar">
+      <div class="status-info">
+        <span class="pulse-dot"></span>
+        <span id="unlock-status-text">Checking birthday timeline...</span>
+      </div>
+      <button id="toggle-unlock-all" class="unlock-override-btn" title="Unlock all 22 cards immediately">
+        Unlock All 22 Now ✨
+      </button>
+    </div>
+
+    <!-- 22 SURPRISES GRID -->
+    <section>
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">22 Surprises for Your 22nd</h2>
+          <p class="section-subtitle">One new surprise for every hour of your day — tap any unlocked card to open</p>
+        </div>
+      </div>
+      <div id="surprises-grid" class="surprises-grid"></div>
+    </section>
+
+    <!-- LIVING CLOUD MEMORIES SECTION -->
+    <section class="memories-section">
+      <div class="section-header" style="margin-top: 0;">
+        <div>
+          <h2 class="section-title">Our Shared Memories</h2>
+          <p class="section-subtitle">A forever scrapbook we can keep adding to from anywhere in the world</p>
+        </div>
+        <button id="open-upload-modal" class="add-memory-btn">
+          <span>+ Add Memory</span>
+        </button>
+      </div>
+      <div id="memories-grid" class="memories-grid"></div>
+      <div id="empty-memories" class="empty-memories">
+        No memories uploaded yet — tap <strong>+ Add Memory</strong> (PIN required) to post our first photo here forever.
+      </div>
+    </section>
+
+    <!-- CLOSING END NOTE -->
+    <footer class="closing-section">
+      <div class="closing-heart">💖</div>
+      <p class="closing-text">
+        “I hope I was able to make you a little more happy today and was able to make you realise 1% from how much I love youuu. This will always be here as reminder forever as a proof of our love. After all we love each other a lot.”
+      </p>
+      <div class="closing-footer">Forever &amp; Always • 02.12</div>
+    </footer>
+  </div>
+
+  <!-- SURPRISE STAGE MODAL -->
+  <div id="surprise-modal" class="modal-backdrop">
+    <div class="modal-stage">
+      <button id="close-surprise-modal" class="modal-close" aria-label="Close">✕</button>
+      <div id="modal-tag" class="modal-tag">Surprise #01</div>
+      <h3 id="modal-heading" class="modal-heading">Title</h3>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- CLOUD MEMORY UPLOAD MODAL (PIN 2527) -->
+  <div id="upload-modal" class="modal-backdrop">
+    <div class="modal-stage" style="max-width: 460px;">
+      <button id="close-upload-modal" class="modal-close" aria-label="Close">✕</button>
+      <div class="modal-tag">Protected Cloud Vault</div>
+      <h3 class="modal-heading">Add a New Memory</h3>
+
+      <div id="pin-step">
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+          Anyone with the link can admire our gallery, but only the two of us can add to it. Enter our secret PIN:
+        </p>
+        <div class="form-group">
+          <label for="pin-input">Secret PIN</label>
+          <input type="password" id="pin-input" class="form-input" maxlength="6" placeholder="••••" inputmode="numeric" />
+        </div>
+        <p id="pin-error" style="color: #fb7185; font-size: 0.85rem; display: none; margin-bottom: 0.75rem;">
+          Wrong PIN — try again!
+        </p>
+        <button id="verify-pin-btn" class="primary-action-btn" style="width: 100%;">Unlock Uploader</button>
+      </div>
+
+      <div id="upload-step" style="display: none;">
+        <div class="form-group">
+          <label for="memory-file">Choose Photo</label>
+          <input type="file" id="memory-file" class="form-input" accept="image/*" />
+        </div>
+        <div class="form-group">
+          <label for="memory-caption-input">Caption / Memory Note</label>
+          <input type="text" id="memory-caption-input" class="form-input" placeholder="Write a little note about this moment..." />
+        </div>
+        <p id="upload-status" style="color: var(--accent-gold); font-size: 0.85rem; margin-bottom: 0.75rem;"></p>
+        <button id="submit-memory-btn" class="primary-action-btn" style="width: 100%;">Save to Forever Cloud ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. FREE FOREVER CLOUD CONFIGURATION (CLOUDINARY + FIREBASE REST)
+     * Paste your free keys below so uploaded photos persist forever for everyone.
+     * Until configured, uploads still work locally in the browser as a fallback!
+     *************************************************************************/
+    const CLOUD_CONFIG = {
+      CLOUDINARY_CLOUD_NAME: "ugjblsnj",
+      CLOUDINARY_UPLOAD_PRESET: "ugjblsnj",
+      FIREBASE_DB_URL: "https://birthday-22-7f620-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+
+    const UPLOAD_PIN = "2527";
+    const MEDIA_DIR = "media/"; // Put all extracted files from Part 1.zip & Part 2.zip inside a 'media' folder
+
+    /*************************************************************************
+     * 2. ALL 22 SURPRISES DEFINITION
+     *************************************************************************/
+    const SURPRISES = [
+      {
+        id: 1,
+        hourLabel: "00:00",
+        title: "22 Kisses for 22",
+        icon: "💋",
+        type: "kisses_photo_audio",
+        image: MEDIA_DIR + "1st Surprise.jpg",
+        audio: MEDIA_DIR + "1st Surprise.wav",
+        caption: "22 Kisses for My Babbbyyy on her 22nd Birthday. I lovvvvveeeee youuuuuuu bubbbbuuuu...💖\nI kissed you, touched you and felt a little more closer today and I will feel more tomorrow...\nEvery single kiss carries a promise that no distance or ocean can ever keep me away from loving you."
+      },
+      {
+        id: 2,
+        hourLabel: "01:00",
+        title: "A Song Just For You",
+        icon: "🎶",
+        type: "video_bg_audio",
+        video: MEDIA_DIR + "2nd Surprise.mp4",
+        audio: MEDIA_DIR + "2nd Surprise.wav",
+        caption: "Mere pyaare bacche ke liye ek gaana, kyunki main aaj bahut khush hun...🥺💖"
+      },
+      {
+        id: 3,
+        hourLabel: "02:00",
+        title: "A Special Wish From Chiku",
+        icon: "🐾",
+        type: "video",
+        video: MEDIA_DIR + "3rd Surprise.mp4",
+        caption: "Happpppy Birthday Mummmaaaa...❤️"
+      },
+      {
+        id: 4,
+        hourLabel: "03:00",
+        title: "When Words Fall Short",
+        icon: "✨",
+        type: "video",
+        video: MEDIA_DIR + "4th Surprise.mp4",
+        caption: "Sometimes when I fail to understand I watch you..."
+      },
+      {
+        id: 5,
+        hourLabel: "04:00",
+        title: "Blessings From Our Family",
+        icon: "🏡",
+        type: "photo",
+        image: MEDIA_DIR + "5th Surprise.jpg",
+        caption: "Humare Parivar ki taraf se aapko janamdin ki bahut bahut subahkaam jaaneman...💖"
+      },
+      {
+        id: 6,
+        hourLabel: "05:00",
+        title: "Tap Tap Tap Gift Box",
+        icon: "🎁",
+        type: "gift_box",
+        image: MEDIA_DIR + "6th Surprise.jpg",
+        caption: "Happy Birthday Meri Jaana....💖🫂😘"
+      },
+      {
+        id: 7,
+        hourLabel: "06:00",
+        title: "A Moment & My Voice",
+        icon: "🎙️",
+        type: "photo_audio",
+        image: MEDIA_DIR + "7th Surprise.jpg",
+        audio: MEDIA_DIR + "7th Surprise.wav",
+        caption: ""
+      },
+      {
+        id: 8,
+        hourLabel: "07:00",
+        title: "Sometimes...",
+        icon: "💭",
+        type: "photo_audio",
+        image: MEDIA_DIR + "8th Surprise.jpg",
+        audio: MEDIA_DIR + "8th Surprise.wav",
+        caption: "Sometimes..."
+      },
+      {
+        id: 9,
+        hourLabel: "08:00",
+        title: "Folded Paper Heart",
+        icon: "💌",
+        type: "paper_heart",
+        caption: "There is one thing which is never gonna change is that you being inside my heart, I lovvvvveeeee youuuuu meri jaan...🥺"
+      },
+      {
+        id: 10,
+        hourLabel: "09:00",
+        title: "Pop the Birthday Balloons",
+        icon: "🎈",
+        type: "balloons",
+        caption: "Tap every balloon floating up — each one holds a little note for you."
+      },
+      {
+        id: 11,
+        hourLabel: "10:00",
+        title: "Always On My Mind",
+        icon: "🌊",
+        type: "video",
+        video: MEDIA_DIR + "11th Surprise.mp4",
+        caption: "No matter what I'm doing its you who is always in mind. I lovvvvveeeee youuuuu...🥺"
+      },
+      {
+        id: 12,
+        hourLabel: "11:00",
+        title: "Birthday Fortune Cookie",
+        icon: "🥠",
+        type: "fortune_cookie",
+        caption: "Fortunately, you have been stuck with this guy who made this and there is no escape.😚 No matter what happens you both can't leave. After all we love each other a lot."
+      },
+      {
+        id: 13,
+        hourLabel: "12:00",
+        title: "My Favourite Apsara Pencil",
+        icon: "✏️",
+        type: "photo_audio",
+        image: MEDIA_DIR + "13th Surprise.jpg",
+        audio: MEDIA_DIR + "13th Surprise.mp3",
+        caption: "I loveee my Apsara pencil...💖"
+      },
+      {
+        id: 14,
+        hourLabel: "13:00",
+        title: "The Boss of Decisions",
+        icon: "👑",
+        type: "photo",
+        image: MEDIA_DIR + "14th Surprise.jpg",
+        caption: "Not to forget Women holds more power to decide whether the couple should have a baby. Just like you do.😙"
+      },
+      {
+        id: 15,
+        hourLabel: "14:00",
+        title: "A Sky Full of Stars",
+        icon: "🌠",
+        type: "star_sky",
+        caption: "Tap the stars in the night sky and watch them fall..."
+      },
+      {
+        id: 16,
+        hourLabel: "15:00",
+        title: "Celebration Pops",
+        icon: "🎉",
+        type: "video_pops",
+        video: MEDIA_DIR + "16th Surprise.mp4",
+        caption: "Happy Birthday! Tap 'Celebrate 🎉' anytime they say Happy Birthday!"
+      },
+      {
+        id: 17,
+        hourLabel: "16:00",
+        title: "Hall of Memoirs...",
+        icon: "🖼️",
+        type: "hall_of_memoirs",
+        image: MEDIA_DIR + "17th Surprise.png",
+        caption: ""
+      },
+      {
+        id: 18,
+        hourLabel: "17:00",
+        title: "22 Things I Love About You...",
+        icon: "♾️",
+        type: "endless_list",
+        caption: ""
+      },
+      {
+        id: 19,
+        hourLabel: "18:00",
+        title: "Just For Your Smile (Dance Edition)",
+        icon: "🕺",
+        type: "dance_video",
+        video: MEDIA_DIR + "19th Surprise.mp4",
+        caption: "Embarrassing myself happily just to see that smile of yours light up the whole ship! 🔥💃🕺"
+      },
+      {
+        id: 20,
+        hourLabel: "19:00",
+        title: "Another Chapter of Us",
+        icon: "❤️‍🔥",
+        type: "video_end_msg",
+        video: MEDIA_DIR + "20th Surprise.mp4",
+        caption: "Happy Birthday Meri Jaan...❤️‍🔥"
+      },
+      {
+        id: 21,
+        hourLabel: "20:00",
+        title: "How Much Do I Love You?",
+        icon: "🌌",
+        type: "universe_zoom",
+        caption: "This Much..."
+      },
+      {
+        id: 22,
+        hourLabel: "21:00",
+        title: "The Final Birthday Wish",
+        icon: "🎂",
+        type: "video",
+        video: MEDIA_DIR + "22nd Surprise.mp4",
+        caption: "Happy Birthday My Love..."
+      }
+    ];
+
+    /*************************************************************************
+     * 3. HOURLY UNLOCK LOGIC (22 HOURS OF DEC 2, WITH AUTOMATIC CATCH-UP)
+     *************************************************************************/
+    let forceUnlockAll = localStorage.getItem("bday_unlock_all") === "true";
+    let openedSet = new Set(JSON.parse(localStorage.getItem("bday_opened_ids") || "[]"));
+
+    function getUnlockedCount() {
+      if (forceUnlockAll) return 22;
+      const now = new Date();
+      // Target Birthday: December 2, 2026
+      const bdayStart = new Date(2026, 11, 2, 0, 0, 0); // Month is 0-indexed (11 = Dec)
+      if (now < bdayStart) {
+        // Before Dec 2 starts, keep card 1 open as a teaser or follow current hour
+        return 1;
+      }
+      const hoursElapsed = Math.floor((now - bdayStart) / (1000 * 60 * 60)) + 1;
+      return Math.min(22, Math.max(1, hoursElapsed));
+    }
+
+    function renderGrid() {
+      const grid = document.getElementById("surprises-grid");
+      const statusText = document.getElementById("unlock-status-text");
+      const unlockedCount = getUnlockedCount();
+
+      statusText.textContent = unlockedCount === 22
+        ? "All 22 Birthday Surprises are unlocked & ready!"
+        : `${unlockedCount} of 22 Surprises Unlocked • Next surprise unlocks on the hour`;
+
+      grid.innerHTML = "";
+      SURPRISES.forEach((item, index) => {
+        const isUnlocked = index < unlockedCount;
+        const isOpened = openedSet.has(item.id);
+
+        const card = document.createElement("div");
+        card.className = `surprise-card ${isUnlocked ? "unlocked" : "locked"} ${isOpened ? "opened" : ""}`;
+        card.innerHTML = `
+          <div class="card-top">
+            <span class="card-num">#${String(item.id).padStart(2, "0")} • ${item.hourLabel}</span>
+            <span class="card-icon">${isUnlocked ? item.icon : "🔒"}</span>
+          </div>
+          <div>
+            <div class="card-title">${isUnlocked ? item.title : "Locked Surprise"}</div>
+            <div class="card-meta">
+              <span>${isUnlocked ? (isOpened ? "Opened ✓" : "Tap to reveal") : `Unlocks at ${item.hourLabel}`}</span>
+              <span>${isUnlocked ? "→" : ""}</span>
+            </div>
+          </div>
+        `;
+
+        if (isUnlocked) {
+          card.addEventListener("click", () => openSurprise(item));
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("toggle-unlock-all").addEventListener("click", () => {
+      forceUnlockAll = !forceUnlockAll;
+      localStorage.setItem("bday_unlock_all", String(forceUnlockAll));
+      document.getElementById("toggle-unlock-all").textContent = forceUnlockAll
+        ? "All 22 Unlocked ✨"
+        : "Unlock All 22 Now ✨";
+      renderGrid();
+    });
+
+    /*************************************************************************
+     * 4. SURPRISE INTERACTIVE STAGE ENGINE
+     *************************************************************************/
+    let activeAudio = null;
+    let activeIntervals = [];
+
+    function cleanupStage() {
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      activeIntervals.forEach(id => clearInterval(id));
+      activeIntervals = [];
+      document.getElementById("fx-overlay").innerHTML = "";
+    }
+
+    function createAudioPlayerPill(audioSrc, label = "Voice Note Playing") {
+      activeAudio = new Audio(audioSrc);
+      activeAudio.loop = false;
+
+      const pill = document.createElement("div");
+      pill.className = "audio-pill";
+      pill.innerHTML = `
+        <span>🎵 ${label}</span>
+        <button type="button" id="audio-toggle-btn">Pause</button>
+      `;
+
+      const btn = pill.querySelector("#audio-toggle-btn");
+      activeAudio.play().then(() => {
+        btn.textContent = "Pause";
+      }).catch(() => {
+        btn.textContent = "Play Voice";
+      });
+
+      btn.addEventListener("click", () => {
+        if (activeAudio.paused) {
+          activeAudio.play();
+          btn.textContent = "Pause";
+        } else {
+          activeAudio.pause();
+          btn.textContent = "Play";
+        }
+      });
+
+      return pill;
+    }
+
+    function trigger22Kisses() {
+      const overlay = document.getElementById("fx-overlay");
+      const kissEmojis = ["💋", "😘", "💖", "💋", "❤️"];
+      for (let i = 0; i < 22; i++) {
+        setTimeout(() => {
+          const el = document.createElement("div");
+          el.className = "floating-kiss";
+          el.textContent = kissEmojis[i % kissEmojis.length];
+          el.style.left = `${6 + Math.random() * 86}%`;
+          el.style.bottom = `${5 + Math.random() * 25}%`;
+          el.style.fontSize = `${1.9 + Math.random() * 1.1}rem`;
+          overlay.appendChild(el);
+          setTimeout(() => el.remove(), 3500);
+        }, i * 160);
+      }
+    }
+
+    function triggerConfettiPop() {
+      const overlay = document.getElementById("fx-overlay");
+      const pieces = ["🎉", "✨", "🎊", "💖", "🥳", "⭐"];
+      for (let i = 0; i < 36; i++) {
+        const el = document.createElement("div");
+        el.style.position = "absolute";
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.top = "-30px";
+        el.style.fontSize = `${1.3 + Math.random() * 1.1}rem`;
+        el.textContent = pieces[i % pieces.length];
+        el.style.transition = `transform ${2 + Math.random() * 1.8}s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 2.8s ease`;
+        overlay.appendChild(el);
+
+        requestAnimationFrame(() => {
+          el.style.transform = `translateY(${window.innerHeight + 60}px) rotate(${360 + Math.random() * 360}deg)`;
+          el.style.opacity = "0";
+        });
+        setTimeout(() => el.remove(), 3800);
+      }
+    }
+
+    function openSurprise(item) {
+      cleanupStage();
+      openedSet.add(item.id);
+      localStorage.setItem("bday_opened_ids", JSON.stringify([...openedSet]));
+      renderGrid();
+
+      const modal = document.getElementById("surprise-modal");
+      const tag = document.getElementById("modal-tag");
+      const heading = document.getElementById("modal-heading");
+      const body = document.getElementById("modal-body");
+
+      tag.textContent = `Surprise #${String(item.id).padStart(2, "0")} • ${item.hourLabel}`;
+      heading.textContent = item.title;
+      body.innerHTML = "";
+
+      switch (item.type) {
+        case "kisses_photo_audio": {
+          body.appendChild(createAudioPlayerPill(item.audio, "Voice Note Playing"));
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.title;
+          img.className = "stage-media";
+          body.appendChild(img);
+
+          const cap = document.createElement("p");
+          cap.className = "stage-caption";
+          cap.textContent = item.caption;
+          body.appendChild(cap);
+
+          const replayBtn = document.createElement("button");
+          replayBtn.className = "primary-action-btn";
+          replayBtn.textContent = "Send 22 More Kisses 💋";
+          replayBtn.onclick = trigger22Kisses;
+          body.appendChild(replayBtn);
+
+          trigger22Kisses();
+          break;
+        }
+
+        case "video_bg_audio": {
+          body.appendChild(createAudioPlayerPill(item.audio, "Singing For You"));
+          const vid = document.createElement("video");
+          vid.src = item.video;
+          vid.className = "stage-media";
+          vid.autoplay = true;
+          vid.loop = true;
+          vid.muted = true; // Muted so your singing audio track shines clearly in background
+          vid.playsInline = true;
+          vid.controls = true;
+          body.appendChild(vid);
+
+          const cap = document.createElement("p");
+          cap.className = "stage-caption";
+          cap.textContent = item.caption;
+          body.appendChild(cap);
+          break;
+        }
+
+        case "video": {
+          const vid = document.createElement("video");
+          vid.src = item.video;
+          vid.className = "stage-media";
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.controls = true;
+          body.appendChild(vid);
+
+          const cap = document.createElement("p");
+          cap.className = "stage-caption";
+          cap.textContent = item.caption;
+          body.appendChild(cap);
+          break;
+        }
+
+        case "photo": {
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.title;
+          img.className = "stage-media";
+          body.appendChild(img);
+
+          const cap = document.createElement("p");
+          cap.className = "stage-caption";
+          cap.textContent = item.caption;
+          body.appendChild(cap);
+          break;
+        }
+
+        case "photo_audio": {
+          body.appendChild(createAudioPlayerPill(item.audio, "Voice Note Playing"));
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = item.title;
+          img.className = "stage-media";
+          body.appendChild(img);
+
+          if (item.caption) {
+            const cap = document.createElement("p");
+            cap.className = "stage-caption";
+            cap.textContent = item.caption;
+            body.appendChild(cap);
+          }
+          break;
+        }
+
+        case "gift_box": {
+          let taps = 0;
+          const targetTaps = 10;
+          const wrap = document.createElement("div");
+          wrap.className = "gift-box-wrap";
+          wrap.innerHTML = `
+            <div id="gift-emoji" class="gift-emoji">🎁</div>
+            <p style="font-size: 1.2rem; font-weight: 700; color: var(--accent-gold); margin-top: 0.75rem;">
+              Tap Tap Tap! (<span id="tap-count">0</span> / 10)
+            </p>
+            <div class="tap-progress"><div id="tap-bar" class="tap-progress-bar"></div></div>
+          `;
+
+          wrap.addEventListener("click", () => {
+            taps++;
+            const emoji = wrap.querySelector("#gift-emoji");
+            emoji.classList.remove("gift-shake");
+            void emoji.offsetWidth;
+            emoji.classList.add("gift-shake");
+
+            wrap.querySelector("#tap-count").textContent = Math.min(taps, targetTaps);
+            wrap.querySelector("#tap-bar").style.width = `${Math.min(100, (taps / targetTaps) * 100)}%`;
+
+            if (taps >= targetTaps) {
+              triggerConfettiPop();
+              body.innerHTML = `
+                <img src="${item.image}" alt="6th Surprise" class="stage-media" />
+                <p class="stage-caption">${item.caption}</p>
+              `;
+            }
+          });
+          body.appendChild(wrap);
+          break;
+        }
+
+        case "paper_heart": {
+          const stage = document.createElement("div");
+          stage.className = "origami-stage";
+          stage.innerHTML = `
+            <div id="paper-heart" class="paper-heart-card">
+              <div style="font-size: 3.5rem; margin-bottom: 0.5rem;">❤️</div>
+              <div style="font-weight: 700; font-size: 1.1rem;">Tap to Unfold My Heart</div>
+            </div>
+          `;
+          const card = stage.querySelector("#paper-heart");
+          card.addEventListener("click", () => {
+            if (!card.classList.contains("unfolded")) {
+              card.classList.add("unfolded");
+              card.innerHTML = `
+                <div style="font-size: 2rem; margin-bottom: 0.65rem;">💖</div>
+                <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; font-weight: 700; line-height: 1.55;">
+                  “${item.caption}”
+                </p>
+              `;
+            }
+          });
+          body.appendChild(stage);
+          break;
+        }
+
+        case "balloons": {
+          const desc = document.createElement("p");
+          desc.style.color = "var(--text-muted)";
+          desc.style.fontSize = "0.92rem";
+          desc.textContent = item.caption;
+          body.appendChild(desc);
+
+          const arena = document.createElement("div");
+          arena.className = "balloon-arena";
+          body.appendChild(arena);
+
+          const colors = [
+            "radial-gradient(circle at 30% 30%, #ff8fa3, #e11d48)",
+            "radial-gradient(circle at 30% 30%, #fde68a, #d97706)",
+            "radial-gradient(circle at 30% 30%, #c4b5fd, #7c3aed)",
+            "radial-gradient(circle at 30% 30%, #99f6e4, #0d9488)"
+          ];
+
+          function spawnBalloon() {
+            const b = document.createElement("div");
+            b.className = "balloon";
+            b.style.left = `${8 + Math.random() * 80}%`;
+            b.style.background = colors[Math.floor(Math.random() * colors.length)];
+            const duration = 5 + Math.random() * 3.5;
+            b.style.animationDuration = `${duration}s`;
+            b.textContent = "💖";
+
+            b.addEventListener("pointerdown", (e) => {
+              e.stopPropagation();
+              const rect = arena.getBoundingClientRect();
+              const x = e.clientX - rect.left;
+              const y = e.clientY - rect.top;
+
+              const note = document.createElement("div");
+              note.className = "dropped-love-note";
+              note.style.left = `${Math.min(Math.max(10, x - 45), rect.width - 130)}px`;
+              note.style.top = `${y}px`;
+              note.textContent = "I Love You...💖";
+              arena.appendChild(note);
+              setTimeout(() => note.remove(), 2400);
+
+              b.remove();
+            });
+
+            arena.appendChild(b);
+            setTimeout(() => { if (b.parentNode) b.remove(); }, duration * 1000);
+          }
+
+          for (let i = 0; i < 5; i++) setTimeout(spawnBalloon, i * 350);
+          const interval = setInterval(spawnBalloon, 750);
+          activeIntervals.push(interval);
+          break;
+        }
+
+        case "fortune_cookie": {
+          const wrap = document.createElement("div");
+          wrap.className = "cookie-stage";
+          wrap.innerHTML = `
+            <button id="cookie-tap-btn" class="cookie-btn" aria-label="Break Fortune Cookie">🥠</button>
+            <p id="cookie-hint" style="color: var(--text-muted); margin-top: 0.75rem;">Tap the birthday fortune cookie to crack it open!</p>
+            <div id="fortune-result"></div>
+          `;
+          wrap.querySelector("#cookie-tap-btn").addEventListener("click", (e) => {
+            e.target.textContent = "✨🥠✨";
+            wrap.querySelector("#cookie-hint").style.display = "none";
+            wrap.querySelector("#fortune-result").innerHTML = `
+              <div class="fortune-slip">“${item.caption}”</div>
+            `;
+            triggerConfettiPop();
+          });
+          body.appendChild(wrap);
+          break;
+        }
+
+        case "star_sky": {
+          const status = document.createElement("p");
+          status.style.color = "var(--text-muted)";
+          status.style.fontSize = "0.9rem";
+          status.textContent = "Tap the stars in the sky (0 stars tapped)...";
+          body.appendChild(status);
+
+          const sky = document.createElement("div");
+          sky.className = "sky-arena";
+          body.appendChild(sky);
+
+          const totalStars = 15;
+          let tappedCount = 0;
+          let secretFound = false;
+
+          for (let i = 0; i < totalStars; i++) {
+            const star = document.createElement("div");
+            star.className = "sky-star";
+            star.textContent = i % 3 === 0 ? "✦" : "⭐";
+            star.style.left = `${8 + ((i * 19) % 82)}%`;
+            star.style.top = `${10 + ((i * 29) % 74)}%`;
+            star.style.animationDelay = `${(i * 0.25) % 2}s`;
+
+            star.addEventListener("click", () => {
+              if (star.dataset.used || secretFound) return;
+              star.dataset.used = "true";
+              tappedCount++;
+              star.style.opacity = "0.2";
+              star.style.pointerEvents = "none";
+
+              // After 7 stars are tapped, any next star can trigger the secret message (guaranteed by the 10th)
+              const triggerSecret = tappedCount > 7 && (Math.random() < 0.45 || tappedCount >= 10);
+
+              if (triggerSecret) {
+                secretFound = true;
+                const overlay = document.createElement("div");
+                overlay.className = "secret-star-reveal";
+                overlay.innerHTML = `
+                  <div style="font-size: 3rem; margin-bottom: 0.75rem;">🌟</div>
+                  <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; font-weight: 700; color: var(--accent-gold);">
+                    “I knew you would find me.”
+                  </p>
+                  <p style="color: var(--text-muted); margin-top: 0.5rem; font-size: 0.92rem;">
+                    Out of every star in the sky, it was always you. 💖
+                  </p>
+                `;
+                sky.appendChild(overlay);
+                triggerConfettiPop();
+              } else {
+                status.textContent = `Stars fallen: ${tappedCount} — keep searching the sky...`;
+                const trail = document.createElement("div");
+                trail.className = "shooting-star-trail";
+                trail.style.left = star.style.left;
+                trail.style.top = star.style.top;
+                trail.textContent = "🌠 I Love You";
+                sky.appendChild(trail);
+                setTimeout(() => trail.remove(), 1900);
+              }
+            });
+
+            sky.appendChild(star);
+          }
+          break;
+        }
+
+        case "video_pops": {
+          const vid = document.createElement("video");
+          vid.src = item.video;
+          vid.className = "stage-media";
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.controls = true;
+          body.appendChild(vid);
+
+          // Automatically drop pops near the end / Happy Birthday moment + manual replay button
+          vid.addEventListener("timeupdate", () => {
+            if (vid.duration && vid.currentTime >= vid.duration * 0.65 && !vid.dataset.popped) {
+              vid.dataset.popped = "true";
+              triggerConfettiPop();
+            }
+          });
+
+          const popBtn = document.createElement("button");
+          popBtn.className = "primary-action-btn";
+          popBtn.textContent = "Drop Birthday Pops 🎉";
+          popBtn.onclick = triggerConfettiPop;
+          body.appendChild(popBtn);
+          break;
+        }
+
+        case "hall_of_memoirs": {
+          heading.textContent = "Hall of Memoirs...";
+          const img = document.createElement("img");
+          img.src = item.image;
+          img.alt = "Hall of Memoirs";
+          img.className = "stage-media";
+          body.appendChild(img);
+          break;
+        }
+
+        case "endless_list": {
+          heading.style.display = "none";
+          const box = document.createElement("div");
+          box.className = "endless-reasons-box";
+          box.innerHTML = `
+            <div id="reasons-title" class="reasons-intro-title">22 things I love about You...</div>
+            <div id="reasons-stream" class="reasons-stream"></div>
+          `;
+          body.appendChild(box);
+
+          const things = [
+            "your eyes",
+            "your hair",
+            "your little nose",
+            "your big eyes",
+            "you",
+            "your smile",
+            "the way you laugh",
+            "your voice",
+            "your kindness",
+            "how deeply you care",
+            "your cute anger",
+            "your hugs",
+            "your courage",
+            "the way you look at me",
+            "your sleepy face",
+            "your heart",
+            "every little habit of yours",
+            "just being you"
+          ];
+
+          const stream = box.querySelector("#reasons-stream");
+          const introTitle = box.querySelector("#reasons-title");
+
+          setTimeout(() => {
+            introTitle.classList.add("fade-away");
+          }, 2600);
+
+          function pushReason() {
+            const pick = things[Math.floor(Math.random() * things.length)];
+            const pill = document.createElement("div");
+            pill.className = "reason-pill";
+            pill.textContent = pick;
+            stream.appendChild(pill);
+            if (stream.children.length > 7) {
+              stream.removeChild(stream.firstChild);
+            }
+          }
+
+          pushReason();
+          const interval = setInterval(pushReason, 850);
+          activeIntervals.push(interval);
+          break;
+        }
+
+        case "dance_video": {
+          const frame = document.createElement("div");
+          frame.className = "dance-frame";
+          frame.innerHTML = `
+            <video src="${item.video}" class="stage-media" style="margin-bottom:0;" autoplay loop playsinline controls></video>
+          `;
+          body.appendChild(frame);
+
+          const badges = document.createElement("div");
+          badges.className = "dance-badges";
+          badges.innerHTML = `
+            <span class="dance-badge">🔥 Exclusive Birthday Performance</span>
+            <span class="dance-badge">💃 Main Character Energy</span>
+            <span class="dance-badge">💖 Anything For Your Smile</span>
+          `;
+          body.appendChild(badges);
+
+          const cap = document.createElement("p");
+          cap.className = "stage-caption";
+          cap.textContent = item.caption;
+          body.appendChild(cap);
+          break;
+        }
+
+        case "video_end_msg": {
+          const vid = document.createElement("video");
+          vid.src = item.video;
+          vid.className = "stage-media";
+          vid.autoplay = true;
+          vid.playsInline = true;
+          vid.controls = true;
+          body.appendChild(vid);
+
+          const endMsg = document.createElement("p");
+          endMsg.className = "stage-caption";
+          endMsg.style.fontSize = "1.45rem";
+          endMsg.style.fontWeight = "700";
+          endMsg.style.color = "var(--accent-gold)";
+          endMsg.style.opacity = "0.35";
+          endMsg.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+          endMsg.textContent = item.caption;
+          body.appendChild(endMsg);
+
+          vid.addEventListener("ended", () => {
+            endMsg.style.opacity = "1";
+            endMsg.style.transform = "scale(1.06)";
+            triggerConfettiPop();
+          });
+          break;
+        }
+
+        case "universe_zoom": {
+          const stage = document.createElement("div");
+          stage.className = "universe-stage";
+          stage.innerHTML = `
+            <div id="u-prompt">
+              <p style="font-family: 'Cormorant Garamond', serif; font-size: 1.75rem; font-weight: 700; color: #fff;">
+                “Do you wanna know how much I love you...”
+              </p>
+              <button id="u-yes-btn" class="primary-action-btn">Yes 💖</button>
+            </div>
+            <div id="u-cosmos" class="cosmic-cluster" style="display:none;">
+              <div class="orbit-ring" style="width:240px; height:240px;"></div>
+              <div class="orbit-ring" style="width:175px; height:175px; animation-duration:8s;"></div>
+              <div class="orbit-ring" style="width:110px; height:110px; animation-duration:5s;"></div>
+              <div style="font-size: 2.6rem;">🪐</div>
+              <div style="position:absolute; top:12px; right:35px; font-size:1.4rem;">🌍</div>
+              <div style="position:absolute; bottom:18px; left:30px; font-size:1.5rem;">🌌</div>
+              <div style="position:absolute; top:38px; left:22px; font-size:1.1rem;">✨</div>
+            </div>
+            <div id="u-love" class="love-singularity">
+              <div style="width:10px; height:10px; border-radius:50%; background:#fff; box-shadow:0 0 24px #ffb86c; margin:0 auto 1rem;"></div>
+              <div style="font-family:'Cormorant Garamond', serif; font-size:3.2rem; font-weight:700; background:linear-gradient(135deg,#ffb86c,#ff6b8b); -webkit-background-clip:text; -webkit-text-fill-color:transparent;">
+                Love
+              </div>
+              <p style="font-size:1.25rem; color:#f8fafc; margin-top:0.35rem; font-weight:600;">This Much...</p>
+            </div>
+          `;
+          body.appendChild(stage);
+
+          stage.querySelector("#u-yes-btn").addEventListener("click", () => {
+            stage.querySelector("#u-prompt").style.display = "none";
+            const cosmos = stage.querySelector("#u-cosmos");
+            cosmos.style.display = "flex";
+            requestAnimationFrame(() => {
+              cosmos.classList.add("zoomed-out");
+            });
+            setTimeout(() => {
+              cosmos.style.display = "none";
+              stage.querySelector("#u-love").classList.add("visible");
+            }, 3900);
+          });
+          break;
+        }
+      }
+
+      // Restore heading visibility if previously hidden by #18
+      if (item.type !== "endless_list") {
+        heading.style.display = "block";
+      }
+      modal.classList.add("active");
+    }
+
+    document.getElementById("close-surprise-modal").addEventListener("click", () => {
+      cleanupStage();
+      document.getElementById("surprise-modal").classList.remove("active");
+    });
+
+    /*************************************************************************
+     * 5. LIVING MEMORIES CLOUD VAULT (PIN 2527)
+     *************************************************************************/
+    const uploadModal = document.getElementById("upload-modal");
+    const pinStep = document.getElementById("pin-step");
+    const uploadStep = document.getElementById("upload-step");
+    const pinInput = document.getElementById("pin-input");
+    const pinError = document.getElementById("pin-error");
+
+    document.getElementById("open-upload-modal").addEventListener("click", () => {
+      pinInput.value = "";
+      pinError.style.display = "none";
+      pinStep.style.display = "block";
+      uploadStep.style.display = "none";
+      uploadModal.classList.add("active");
+    });
+
+    document.getElementById("close-upload-modal").addEventListener("click", () => {
+      uploadModal.classList.remove("active");
+    });
+
+    document.getElementById("verify-pin-btn").addEventListener("click", () => {
+      if (pinInput.value.trim() === UPLOAD_PIN) {
+        pinStep.style.display = "none";
+        uploadStep.style.display = "block";
+      } else {
+        pinError.style.display = "block";
+      }
+    });
+
+    async function loadMemories() {
+      const grid = document.getElementById("memories-grid");
+      const emptyBox = document.getElementById("empty-memories");
+      let items = JSON.parse(localStorage.getItem("local_shared_memories") || "[]");
+
+      if (CLOUD_CONFIG.FIREBASE_DB_URL && !CLOUD_CONFIG.FIREBASE_DB_URL.includes("YOUR_")) {
+        try {
+          const res = await fetch(`${CLOUD_CONFIG.FIREBASE_DB_URL}/memories.json`);
+          const data = await res.json();
+          if (data) {
+            items = Object.values(data).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          }
+        } catch (err) {
+          console.warn("Using local fallback memories:", err);
+        }
+      }
+
+      grid.innerHTML = "";
+      if (!items.length) {
+        emptyBox.style.display = "block";
+        return;
+      }
+
+      emptyBox.style.display = "none";
+      items.forEach(mem => {
+        const card = document.createElement("div");
+        card.className = "memory-item";
+        card.innerHTML = `
+          <img src="${mem.url}" alt="Shared Memory" loading="lazy" />
+          <div class="memory-caption-box">
+            <div class="memory-caption">${mem.caption || "One of our favorite moments 💖"}</div>
+            <div class="memory-date">${mem.date || ""}</div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    document.getElementById("submit-memory-btn").addEventListener("click", async () => {
+      const fileInput = document.getElementById("memory-file");
+      const captionInput = document.getElementById("memory-caption-input");
+      const status = document.getElementById("upload-status");
+
+      if (!fileInput.files || !fileInput.files[0]) {
+        status.textContent = "Please choose a photo first!";
+        return;
+      }
+
+      const file = fileInput.files[0];
+      const caption = captionInput.value.trim();
+      const dateStr = new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
+      status.textContent = "Uploading memory to cloud...";
+
+      const isCloudConfigured =
+        CLOUD_CONFIG.CLOUDINARY_CLOUD_NAME &&
+        !CLOUD_CONFIG.CLOUDINARY_CLOUD_NAME.includes("YOUR_") &&
+        CLOUD_CONFIG.FIREBASE_DB_URL &&
+        !CLOUD_CONFIG.FIREBASE_DB_URL.includes("YOUR_");
+
+      if (isCloudConfigured) {
+        try {
+          const formData = new FormData();
+          formData.append("file", file);
+          formData.append("upload_preset", CLOUD_CONFIG.CLOUDINARY_UPLOAD_PRESET);
+
+          const cloudRes = await fetch(
+            `https://api.cloudinary.com/v1_1/${CLOUD_CONFIG.CLOUDINARY_CLOUD_NAME}/image/upload`,
+            { method: "POST", body: formData }
+          );
+          const cloudData = await cloudRes.json();
+          if (!cloudData.secure_url) throw new Error("Cloudinary upload failed");
+
+          await fetch(`${CLOUD_CONFIG.FIREBASE_DB_URL}/memories.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              url: cloudData.secure_url,
+              caption,
+              date: dateStr,
+              timestamp: Date.now()
+            })
+          });
+
+          status.textContent = "Saved forever! ✨";
+          fileInput.value = "";
+          captionInput.value = "";
+          await loadMemories();
+          setTimeout(() => uploadModal.classList.remove("active"), 700);
+        } catch (err) {
+          status.textContent = "Upload error—check your Cloudinary/Firebase keys.";
+        }
+      } else {
+        // Immediate local fallback preview until Cloudinary/Firebase keys are pasted
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+          const localList = JSON.parse(localStorage.getItem("local_shared_memories") || "[]");
+          localList.unshift({ url: e.target.result, caption, date: dateStr, timestamp: Date.now() });
+          localStorage.setItem("local_shared_memories", JSON.stringify(localList));
+          status.textContent = "Saved to browser preview! (Add Cloudinary/Firebase keys for global sync)";
+          fileInput.value = "";
+          captionInput.value = "";
+          await loadMemories();
+          setTimeout(() => uploadModal.classList.remove("active"), 900);
+        };
+        reader.readAsDataURL(file);
+      }
+    });
+
+    /*************************************************************************
+     * 6. AMBIENT STARLIGHT CANVAS BACKGROUND
+     *************************************************************************/
+    const canvas = document.getElementById("ambient-canvas");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    for (let i = 0; i < 48; i++) {
+      particles.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 1.8 + 0.4,
+        dx: (Math.random() - 0.5) * 0.25,
+        dy: (Math.random() - 0.5) * 0.25,
+        alpha: Math.random() * 0.6 + 0.2
+      });
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.x = (p.x + p.dx + canvas.width) % canvas.width;
+        p.y = (p.y + p.dy + canvas.height) % canvas.height;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(255, 214, 165, ${p.alpha})`;
+        ctx.fill();
+      });
+      requestAnimationFrame(animateParticles);
+    }
+
+    // Initialize App
+    renderGrid();
+    loadMemories();
+    animateParticles();
+  </script>
+</body>
+</html>
